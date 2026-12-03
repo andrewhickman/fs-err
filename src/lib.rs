@@ -328,6 +328,30 @@ pub fn set_permissions<P: AsRef<Path>>(path: P, perm: fs::Permissions) -> io::Re
         .map_err(|source| Error::build(source, ErrorKind::SetPermissions, path))
 }
 
+/// Changes the timestamps of the resolved file or directory at the specified path.
+///
+/// To change the timestamp of the raw symlink use [`set_times_nofollow`].
+///
+/// Wrapper for [`std::fs::set_times`].
+#[cfg(rustc_1_99)]
+pub fn set_times<P: AsRef<Path>>(path: P, times: fs::FileTimes) -> io::Result<()> {
+    let path = path.as_ref();
+    fs::set_times(path, times)
+        .map_err(|source| Error::build(source, ErrorKind::SetTimesResolved, path))
+}
+
+/// Changes the timestamps of the file or raw symlink at the specified path.
+///
+/// To change the timestamp of the resolved symlink use [`set_times`].
+///
+/// Wrapper for [`std::fs::set_times_nofollow`].
+#[cfg(rustc_1_99)]
+pub fn set_times_nofollow<P: AsRef<Path>>(path: P, times: fs::FileTimes) -> io::Result<()> {
+    let path = path.as_ref();
+    fs::set_times_nofollow(path, times)
+        .map_err(|source| Error::build(source, ErrorKind::SetTimesRaw, path))
+}
+
 fn initial_buffer_size(file: &std::fs::File) -> usize {
     file.metadata().map(|m| m.len() as usize + 1).unwrap_or(0)
 }

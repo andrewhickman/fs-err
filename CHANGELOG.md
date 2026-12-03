@@ -1,5 +1,7 @@
 # fs-err Changelog
 
+* Add wrappers for `std::fs::set_times` and `std::fs::set_times_nofollow` ([#96](https://github.com/andrewhickman/fs-err/pull/96))
+
 ## 3.3.2
 
 * Reword errors for `metadata` and `symlink_metadata` ([#95](https://github.com/andrewhickman/fs-err/pull/95))

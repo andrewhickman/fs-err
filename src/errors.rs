@@ -16,6 +16,10 @@ pub(crate) enum ErrorKind {
     Clone,
     SetPermissions,
     SetTimes,
+    #[allow(dead_code)]
+    SetTimesResolved,
+    #[allow(dead_code)]
+    SetTimesRaw,
     SetModified,
     Read,
     Seek,
@@ -93,6 +97,12 @@ impl fmt::Display for Error {
             E::Clone => write!(formatter, "failed to clone handle for file `{}`", path),
             E::SetPermissions => write!(formatter, "failed to set permissions for file `{}`", path),
             E::SetTimes => write!(formatter, "failed to set times for file `{}`", path),
+            E::SetTimesResolved => write!(
+                formatter,
+                "failed to set times for resolved file `{}`",
+                path
+            ),
+            E::SetTimesRaw => write!(formatter, "failed to set times for raw file `{}`", path),
             E::SetModified => write!(formatter, "failed to set modified time for file `{}`", path),
             E::Read => write!(formatter, "failed to read from file `{}`", path),
             E::Seek => write!(formatter, "failed to seek in file `{}`", path),
