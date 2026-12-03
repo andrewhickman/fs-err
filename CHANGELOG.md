@@ -1,5 +1,7 @@
 # fs-err Changelog
 
+* Add wrapper for `std::path::absolute` ([#97](https://github.com/andrewhickman/fs-err/pull/97))
+
 ## 3.3.2
 
 * Reword errors for `metadata` and `symlink_metadata` ([#95](https://github.com/andrewhickman/fs-err/pull/95))

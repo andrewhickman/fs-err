@@ -7,6 +7,8 @@ use std::path::PathBuf;
 
 #[derive(Debug, Clone, Copy)]
 pub(crate) enum ErrorKind {
+    #[allow(dead_code)]
+    Absolute,
     OpenFile,
     CreateFile,
     CreateDir,
@@ -84,6 +86,7 @@ impl fmt::Display for Error {
         let path = self.path.display();
 
         match self.kind {
+            E::Absolute => write!(formatter, "failed to make file absolute `{}`", path),
             E::OpenFile => write!(formatter, "failed to open file `{}`", path),
             E::CreateFile => write!(formatter, "failed to create file `{}`", path),
             E::CreateDir => write!(formatter, "failed to create directory `{}`", path),
