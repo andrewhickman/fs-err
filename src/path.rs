@@ -1,3 +1,5 @@
+//! Wrappers and extensions for [`std::path`]
+
 #[allow(unused_imports)]
 use crate::errors::{Error, ErrorKind};
 use std::fs;
@@ -5,6 +7,15 @@ use std::io;
 use std::path::{Path, PathBuf};
 
 use crate as fs_err; // for docs
+
+/// Makes the path absolute.
+///
+/// Wrapper for [`std::path::absolute`].
+#[cfg(rustc_1_79)]
+pub fn absolute<P: AsRef<Path>>(path: P) -> io::Result<PathBuf> {
+    let path = path.as_ref();
+    std::path::absolute(path).map_err(|source| Error::build(source, ErrorKind::Absolute, path))
+}
 
 /// Defines aliases on [`std::path::Path`] for fs-err functions.
 ///

@@ -1,5 +1,6 @@
 # fs-err Changelog
 
+* Add wrapper for `std::path::absolute` ([#97](https://github.com/andrewhickman/fs-err/pull/97))
 * Add wrappers for `std::fs::set_times` and `std::fs::set_times_nofollow` ([#96](https://github.com/andrewhickman/fs-err/pull/96))
 * Update `path_facts` dependency (used for the `debug` feature) ([#96](https://github.com/andrewhickman/fs-err/pull/93))
 

@@ -114,7 +114,7 @@ mod errors;
 mod file;
 mod open_options;
 pub mod os;
-mod path;
+pub mod path;
 #[cfg(feature = "tokio")]
 #[cfg_attr(docsrs, doc(cfg(feature = "tokio")))]
 pub mod tokio;
