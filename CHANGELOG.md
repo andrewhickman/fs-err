@@ -1,6 +1,7 @@
 # fs-err Changelog
 
 * Add wrappers for `std::fs::set_times` and `std::fs::set_times_nofollow` ([#96](https://github.com/andrewhickman/fs-err/pull/96))
+* Update `path_facts` dependency (used for the `debug` feature) ([#96](https://github.com/andrewhickman/fs-err/pull/93))
 
 ## 3.3.2
 

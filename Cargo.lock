@@ -121,9 +121,9 @@ dependencies = [
 
 [[package]]
 name = "path_facts"
-version = "0.2.0"
+version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "066b565df0c3e87b875a3a9da8b572de660deba7e7e4a940cd766767746499ba"
+checksum = "91169f9e821afbd319b332c596fac65a99192bdb3c98cfacd2265f417209cba2"
 dependencies = [
  "faccess",
 ]
