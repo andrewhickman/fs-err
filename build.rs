@@ -9,6 +9,7 @@ fn main() {
     ac.emit_rustc_version(1, 79); // #[cfg(rustc_1_79)]
     ac.emit_rustc_version(1, 81); // #[cfg(rustc_1_81)]
     ac.emit_rustc_version(1, 89); // #[cfg(rustc_1_89)]
+    ac.emit_rustc_version(1, 99); // #[cfg(rustc_1_99)]
 
     // Re-run if this file changes
     autocfg::rerun_path("build.rs");

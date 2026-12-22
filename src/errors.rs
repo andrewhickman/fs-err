@@ -1,5 +1,5 @@
 #[cfg(feature = "debug")]
-use path_facts::PathFacts;
+use path_facts::{FromTo, PathFacts};
 use std::error::Error as StdError;
 use std::fmt;
 use std::io;
@@ -18,6 +18,10 @@ pub(crate) enum ErrorKind {
     Clone,
     SetPermissions,
     SetTimes,
+    #[allow(dead_code)]
+    SetTimesResolved,
+    #[allow(dead_code)]
+    SetTimesRaw,
     SetModified,
     Read,
     Seek,
@@ -96,6 +100,12 @@ impl fmt::Display for Error {
             E::Clone => write!(formatter, "failed to clone handle for file `{}`", path),
             E::SetPermissions => write!(formatter, "failed to set permissions for file `{}`", path),
             E::SetTimes => write!(formatter, "failed to set times for file `{}`", path),
+            E::SetTimesResolved => write!(
+                formatter,
+                "failed to set times for resolved file `{}`",
+                path
+            ),
+            E::SetTimesRaw => write!(formatter, "failed to set times for raw file `{}`", path),
             E::SetModified => write!(formatter, "failed to set modified time for file `{}`", path),
             E::Read => write!(formatter, "failed to read from file `{}`", path),
             E::Seek => write!(formatter, "failed to seek in file `{}`", path),
@@ -296,10 +306,8 @@ pub(crate) fn path_facts_source_dest(from: &std::path::Path, to: &std::path::Pat
     format!(
         "
 
-From path {}
-To path {}",
-        PathFacts::new(from),
-        PathFacts::new(to)
+{}",
+        FromTo::new(from, to)
     )
 }
 
@@ -318,8 +326,8 @@ pub(crate) fn path_facts(path: &std::path::Path) -> String {
     format!(
         "
 
-Path {}",
-        PathFacts::new(path)
+{}",
+        PathFacts::with_prefix("Path", path)
     )
 }
 
