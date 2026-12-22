@@ -1,0 +1,8 @@
+[workspace]
+git_tag_name = "{{ version }}"
+
+[changelog]
+header = """ # fs-err Changelog
+
+## [Unreleased]
+"""
