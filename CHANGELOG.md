@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+## [3.3.3](https://github.com/andrewhickman/fs-err/compare/3.3.2...3.3.3) - 2026-12-22
+
+### Other
+
+- Use release plz flow with trusted publishing ([#98](https://github.com/andrewhickman/fs-err/pull/98))
+- Expose `fs_err::path` & introduce `path::absolute` ([#97](https://github.com/andrewhickman/fs-err/pull/97))
+- Add wrappers `set_times` and `set_times_nofollow` ([#96](https://github.com/andrewhickman/fs-err/pull/96))
+- Update path_facts and use new interfaces ([#93](https://github.com/andrewhickman/fs-err/pull/93))
+# fs-err Changelog
+
+## [Unreleased]
+
 * Add wrapper for `std::path::absolute` ([#97](https://github.com/andrewhickman/fs-err/pull/97))
 * Add wrappers for `std::fs::set_times` and `std::fs::set_times_nofollow` ([#96](https://github.com/andrewhickman/fs-err/pull/96))
 * Update `path_facts` dependency (used for the `debug` feature) ([#96](https://github.com/andrewhickman/fs-err/pull/93))
