@@ -154,11 +154,8 @@ impl fmt::Display for Error {
         #[cfg(not(feature = "expose_original_error"))]
         write!(formatter, ": {}", self.source)?;
 
-        #[cfg(all(feature = "debug", not(feature = "tokio")))]
+        #[cfg(feature = "debug")]
         writeln!(formatter, "{}", path_facts(&self.path))?;
-
-        #[cfg(all(feature = "debug", feature = "tokio"))]
-        writeln!(formatter, "{}", async_path_facts(&self.path))?;
         Ok(())
     }
 }
@@ -283,18 +280,11 @@ impl fmt::Display for SourceDestError {
         #[cfg(not(feature = "expose_original_error"))]
         write!(formatter, ": {}", self.source)?;
 
-        #[cfg(all(feature = "debug", not(feature = "tokio")))]
+        #[cfg(feature = "debug")]
         writeln!(
             formatter,
             "{}",
             path_facts_source_dest(&self.from_path, &self.to_path)
-        )?;
-
-        #[cfg(all(feature = "debug", feature = "tokio"))]
-        writeln!(
-            formatter,
-            "{}",
-            async_path_facts_source_dest(&self.from_path, &self.to_path)
         )?;
 
         Ok(())
@@ -309,16 +299,6 @@ pub(crate) fn path_facts_source_dest(from: &std::path::Path, to: &std::path::Pat
 {}",
         FromTo::new(from, to)
     )
-}
-
-#[cfg(all(feature = "debug", feature = "tokio"))]
-pub(crate) fn async_path_facts(path: &std::path::Path) -> String {
-    tokio::task::block_in_place(|| path_facts(path))
-}
-
-#[cfg(all(feature = "debug", feature = "tokio"))]
-pub(crate) fn async_path_facts_source_dest(from: &std::path::Path, to: &std::path::Path) -> String {
-    tokio::task::block_in_place(|| path_facts_source_dest(from, to))
 }
 
 #[cfg(feature = "debug")]
@@ -344,5 +324,42 @@ impl StdError for SourceDestError {
     #[cfg(feature = "expose_original_error")]
     fn source(&self) -> Option<&(dyn StdError + 'static)> {
         Some(&self.source)
+    }
+}
+
+#[cfg(all(test, feature = "debug_tokio"))]
+mod tests {
+    use tokio::runtime::Builder;
+    use tokio::task::LocalSet;
+
+    async fn print_errors() {
+        let error = crate::tokio::read("does-not-exist").await.unwrap_err();
+        assert!(error.to_string().contains("does-not-exist"));
+
+        let error = crate::tokio::rename("does-not-exist", "to")
+            .await
+            .unwrap_err();
+        assert!(error.to_string().contains("does-not-exist"));
+    }
+
+    #[test]
+    fn display_in_current_thread_runtime() {
+        let runtime = Builder::new_current_thread().build().unwrap();
+        runtime.block_on(print_errors());
+    }
+
+    #[test]
+    fn display_in_multi_thread_runtime() {
+        let runtime = Builder::new_multi_thread().build().unwrap();
+        runtime.block_on(print_errors());
+        runtime
+            .block_on(runtime.spawn(print_errors()))
+            .expect("task should not panic");
+    }
+
+    #[test]
+    fn display_in_local_set() {
+        let runtime = Builder::new_multi_thread().build().unwrap();
+        LocalSet::new().block_on(&runtime, print_errors());
     }
 }
